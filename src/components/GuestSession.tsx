@@ -5,6 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
+function createGuestUsername() {
+  const alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
+  const bytes = new Uint8Array(10);
+  crypto.getRandomValues(bytes);
+  const suffix = Array.from(bytes, (byte) => alphabet[byte % alphabet.length]).join("");
+  return `guest_${suffix}`;
+}
+
 export default function GuestSession() {
   const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState(true);
@@ -29,8 +37,17 @@ export default function GuestSession() {
           if (sessionError) throw sessionError;
 
           if (!session) {
+            const username = createGuestUsername();
             const { data, error: signInError } =
-              await supabase.auth.signInAnonymously();
+              await supabase.auth.signInAnonymously({
+                options: {
+                  data: {
+                    username,
+                    display_name: username,
+                    role: "guest",
+                  },
+                },
+              });
             if (signInError) throw signInError;
             if (!data.user) {
               throw new Error("Supabase did not create a guest account.");

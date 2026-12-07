@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Who's This? — Supabase implementation
 
 A complete Next.js App Router starter for a daily 7-hint person guessing game. Supabase provides Auth, PostgreSQL and image storage. Server routes use the service-role key only after verifying the signed-in user; database functions enforce one progress row per user/game and serialize hint/guess updates.
@@ -56,3 +57,7 @@ Push the project to GitHub, import it into Vercel, and add the same environment 
 - `/admin` admin game creation
 - `/api/game/[id]/hints`, `/hint`, `/guess` server game endpoints
 - `/api/admin/game` admin-only creation endpoint
+=======
+# WhosThis
+A game about Guessing a person using hints given.
+>>>>>>> 81a5d9b713899fecc4a8b2ee4d50c20d4edfc31c

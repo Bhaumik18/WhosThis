@@ -1,0 +1,36 @@
+import { createClient } from "@/lib/supabase/server";
+export const dynamic = "force-dynamic";
+
+export default async function Archive() {
+  const db = await createClient();
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+  }).format(new Date());
+  const { data } = await db
+    .from("daily_games")
+    .select("id,game_date,title")
+    .eq("status", "completed")
+    .lt("game_date", today)
+    .order("game_date", { ascending: false })
+    .limit(60);
+
+  return (
+    <main className="shell">
+      <h1>Game archive</h1>
+      <p className="muted">Past daily challenges.</p>
+      <div
+        className="grid"
+        style={{ gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))" }}
+      >
+        {(data || []).map((g) => (
+          <div className="panel" key={g.id}>
+            <span className="tag">{g.game_date}</span>
+            <h3>{g.title || "Person of the Day"}</h3>
+            <span className="muted">Challenge completed</span>
+          </div>
+        ))}
+      </div>
+      {!data?.length && <p className="muted">No past games yet.</p>}
+    </main>
+  );
+}

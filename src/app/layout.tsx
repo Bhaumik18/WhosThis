@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-// @ts-expect-error Next.js loads this stylesheet at runtime; no module types are needed.
 import "./globals.css";
 import Link from "next/link";
 import { getUser } from "@/lib/auth";

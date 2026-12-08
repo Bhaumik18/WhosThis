@@ -11,6 +11,10 @@ export const metadata: Metadata = {
   description:
     "Play today's Who's This? challenge. Unlock seven clues and guess the mystery person.",
   alternates: { canonical: "/" },
+  verification: {
+    google:
+      "9vY4acIIjs7qm4dNOlEOqhT6HTK-kBUN_eIhc9eAKR4"
+  },
 };
 
 export default async function Home() {

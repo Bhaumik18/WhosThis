@@ -44,7 +44,7 @@ export default async function RootLayout({
           <nav style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
             <Link href="/">Play</Link>
             <Link href="/leaderboard">Leaderboard</Link>
-            <Link href="/archive">Archive</Link>
+            {/* <Link href="/archive">Archive</Link> */}
             {isAdmin && <Link href="/admin">Admin</Link>}
             {showAccountControls ? (
               <>

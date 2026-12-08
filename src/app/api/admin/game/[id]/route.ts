@@ -24,10 +24,12 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     typeof body !== "object" ||
     body === null ||
     !("status" in body) ||
-    (body.status !== "active" && body.status !== "inactive")
+    (body.status !== "active" &&
+      body.status !== "completed" &&
+      body.status !== "scheduled")
   ) {
     return NextResponse.json(
-      { error: "Status must be active or inactive" },
+      { error: "Status must be active, completed or scheduled" },
       { status: 400 },
     );
   }

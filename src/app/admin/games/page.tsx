@@ -24,7 +24,7 @@ export default async function AdminGamesPage() {
     gameDate: game.game_date,
     title: game.title || "Person of the Day",
     status: game.status,
-    personName: game.people?.[0]?.name || "Unknown person",
+    personName: game.people?.name || "Unknown person",
     hintCount: game.game_hints?.length || 0,
   }));
 

@@ -21,7 +21,7 @@ export default function AdminGamesList({ games }: { games: GameListItem[] }) {
   async function changeStatus(game: GameListItem) {
     setBusyId(game.id);
     setError("");
-    const status = game.status === "active" ? "inactive" : "active";
+    const status = game.status === "active" ? "scheduled" : "active";
     const response = await fetch(`/api/admin/game/${game.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -75,6 +75,9 @@ export default function AdminGamesList({ games }: { games: GameListItem[] }) {
       {error && <p className="error" role="alert">{error}</p>}
       {items.map((game) => {
         const active = game.status === "active";
+        const completed = game.status === "completed";
+        const statusLabel =
+          game.status.charAt(0).toUpperCase() + game.status.slice(1);
         const busy = busyId === game.id;
 
         return (
@@ -99,7 +102,7 @@ export default function AdminGamesList({ games }: { games: GameListItem[] }) {
                     borderColor: active ? "#166534" : "#52525b",
                   }}
                 >
-                  {active ? "Active" : "Inactive"}
+                  {statusLabel}
                 </span>
               </div>
               <h2 style={{ margin: "12px 0 4px" }}>{game.title}</h2>
@@ -111,10 +114,16 @@ export default function AdminGamesList({ games }: { games: GameListItem[] }) {
               <button
                 className="btn secondary"
                 type="button"
-                disabled={busy}
+                disabled={busy || completed}
                 onClick={() => changeStatus(game)}
               >
-                {busy ? "Working…" : active ? "Deactivate" : "Activate"}
+                {busy
+                  ? "Working…"
+                  : completed
+                    ? "Completed"
+                    : active
+                      ? "Unschedule"
+                      : "Activate"}
               </button>
               <button
                 className="btn secondary"

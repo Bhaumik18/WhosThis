@@ -4,9 +4,57 @@ import Link from "next/link";
 import { getUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "Who's This? | Person of the Day",
-  description: "Seven clues. One person. Can you guess who's this?",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Who's This? — Daily Person Guessing Game",
+    template: "%s | Who's This?",
+  },
+  description:
+    "Solve a daily mystery with seven clues. Guess the person, challenge your knowledge, and compete on the leaderboard.",
+  applicationName: "Who's This?",
+  keywords: [
+    "daily mystery",
+    "person guessing game",
+    "daily quiz",
+    "trivia game",
+    "guess the person",
+  ],
+  authors: [{ name: "Who's This?" }],
+  creator: "Who's This?",
+  publisher: "Who's This?",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Who's This?",
+    title: "Who's This? — Daily Person Guessing Game",
+    description:
+      "Seven clues. One person. Can you guess today's mystery person?",
+  },
+  twitter: {
+    card: "summary",
+    title: "Who's This? — Daily Person Guessing Game",
+    description:
+      "Solve a daily mystery with seven clues and compete on the leaderboard.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default async function RootLayout({
@@ -36,6 +84,22 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Who's This?",
+              url: siteUrl,
+              description:
+                "A daily person guessing game with seven clues.",
+              inLanguage: "en",
+            }),
+          }}
+        />
+      </head>
       <body>
         <header className="nav">
           <Link href="/" style={{ fontWeight: 900, fontSize: 21 }}>

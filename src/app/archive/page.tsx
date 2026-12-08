@@ -1,5 +1,14 @@
 import { createClient } from "@/lib/supabase/server";
+import type { Metadata } from "next";
+
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Person Archive",
+  description:
+    "Browse past completed Who's This? challenges and learn about each mystery person.",
+  alternates: { canonical: "/archive" },
+};
 
 export default async function Archive() {
   const db = await createClient();

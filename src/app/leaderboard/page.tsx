@@ -1,8 +1,16 @@
 import { createClient } from "@/lib/supabase/server";
 import { getUser } from "@/lib/auth";
 import GuestSession from "@/components/GuestSession";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Leaderboard",
+  description:
+    "See the top Who's This? players, scores, and all-time game results.",
+  alternates: { canonical: "/leaderboard" },
+};
 
 type LeaderboardEntry = {
   rank: number;

@@ -2,7 +2,17 @@ import { createClient } from "@/lib/supabase/server";
 import { getUser } from "@/lib/auth";
 import Game, { type GameState } from "@/components/Game";
 import GuestSession from "@/components/GuestSession";
+import type { Metadata } from "next";
+
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Today's Daily Mystery",
+  description:
+    "Play today's Who's This? challenge. Unlock seven clues and guess the mystery person.",
+  alternates: { canonical: "/" },
+};
+
 export default async function Home() {
   const supabase = await createClient();
   const user = await getUser();

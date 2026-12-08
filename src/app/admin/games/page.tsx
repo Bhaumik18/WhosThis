@@ -19,14 +19,18 @@ export default async function AdminGamesPage() {
 
   if (error) throw new Error(`Unable to load games: ${error.message}`);
 
-  const items = (games || []).map((game) => ({
-    id: game.id,
-    gameDate: game.game_date,
-    title: game.title || "Person of the Day",
-    status: game.status,
-    personName: game.people?.name || "Unknown person",
-    hintCount: game.game_hints?.length || 0,
-  }));
+  const items = (games || []).map((game) => {
+    const person = Array.isArray(game.people) ? game.people[0] : game.people;
+
+    return {
+      id: game.id,
+      gameDate: game.game_date,
+      title: game.title || "Person of the Day",
+      status: game.status,
+      personName: person?.name || "Unknown person",
+      hintCount: game.game_hints?.length || 0,
+    };
+  });
 
   return (
     <main className="shell">
